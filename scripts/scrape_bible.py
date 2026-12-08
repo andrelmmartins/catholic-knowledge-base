@@ -97,6 +97,7 @@ def extract_verses(
     book_slug: str,
     book_name: str,
     testament: str,
+    book_order: int,
     chapter: int,
     source_url: str,
 ) -> list[dict[str, object]]:
@@ -132,6 +133,7 @@ def extract_verses(
             "testament": testament,
             "book": book_name,
             "book_id": book_slug,
+            "book_order": book_order,
             "chapter": chapter,
             "verse": current_number,
             "reference": f"{book_name} {chapter}:{current_number}",
@@ -176,7 +178,7 @@ def write_outputs(records: dict[str, dict[str, object]], pages_processed: list[s
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     ordered = sorted(
         records.values(),
-        key=lambda item: (str(item["testament"]), str(item["book_id"]), int(item["chapter"]), int(item["verse"])),
+        key=lambda item: (int(item["book_order"]), int(item["chapter"]), int(item["verse"])),
     )
     JSONL_PATH.write_text(
         "".join(json.dumps(item, ensure_ascii=False) + "\n" for item in ordered),
@@ -283,6 +285,7 @@ def main() -> int:
                 book_slug=book["slug"],
                 book_name=book["name"],
                 testament=testament,
+                book_order=books.index(book) + 1,
                 chapter=chapter,
                 source_url=url,
             )
