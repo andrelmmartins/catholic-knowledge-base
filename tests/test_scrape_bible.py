@@ -18,6 +18,7 @@ def test_extracts_numbered_verses_and_stops_before_notes():
         book_slug="genesis",
         book_name="Gênesis",
         testament="old",
+        book_order=1,
         chapter=1,
         source_url="https://example.test/genesis/1/",
     )
@@ -37,6 +38,7 @@ def test_raises_when_chapter_heading_is_missing():
             book_slug="genesis",
             book_name="Gênesis",
             testament="old",
+            book_order=1,
             chapter=1,
             source_url="https://example.test/",
         )
